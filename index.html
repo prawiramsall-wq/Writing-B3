@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Beginner Writing Exercise 3</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+padding:20px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+h1{
+text-align:center;
+color:#0a66c2;
+}
+
+.exercise{
+display:none;
+}
+
+.exercise.active{
+display:block;
+}
+
+.word{
+font-size:32px;
+font-weight:bold;
+color:#0a66c2;
+text-align:center;
+margin:20px 0;
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+box-sizing:border-box;
+font-size:16px;
+}
+
+.nav-buttons{
+display:flex;
+justify-content:space-between;
+margin-top:20px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:8px;
+background:#0a66c2;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#084d93;
+}
+
+.finish{
+display:none;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Beginner Writing Exercise 3</h1>
+
+<div class="card">
+
+<p>
+Write ONE complete sentence using the given word.
+</p>
+
+<p>
+Make sure your sentence:
+</p>
+
+<ul>
+<li>Starts with a capital letter.</li>
+<li>Contains a subject and a verb.</li>
+<li>Ends with punctuation.</li>
+</ul>
+
+<!-- SOAL 1 -->
+<div class="exercise active" id="q1">
+
+<h3>Exercise 1 of 10</h3>
+
+<div class="word">beautiful</div>
+
+<textarea placeholder="Write your sentence here..."></textarea>
+
+<div class="nav-buttons">
+<div></div>
+<button onclick="next(1)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 2 -->
+<div class="exercise" id="q2">
+
+<h3>Exercise 2 of 10</h3>
+
+<div class="word">teacher</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(2)">← Previous</button>
+<button onclick="next(2)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 3 -->
+<div class="exercise" id="q3">
+
+<h3>Exercise 3 of 10</h3>
+
+<div class="word">holiday</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(3)">← Previous</button>
+<button onclick="next(3)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 4 -->
+<div class="exercise" id="q4">
+
+<h3>Exercise 4 of 10</h3>
+
+<div class="word">friend</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(4)">← Previous</button>
+<button onclick="next(4)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 5 -->
+<div class="exercise" id="q5">
+
+<h3>Exercise 5 of 10</h3>
+
+<div class="word">family</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(5)">← Previous</button>
+<button onclick="next(5)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 6 -->
+<div class="exercise" id="q6">
+
+<h3>Exercise 6 of 10</h3>
+
+<div class="word">school</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(6)">← Previous</button>
+<button onclick="next(6)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 7 -->
+<div class="exercise" id="q7">
+
+<h3>Exercise 7 of 10</h3>
+
+<div class="word">music</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(7)">← Previous</button>
+<button onclick="next(7)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 8 -->
+<div class="exercise" id="q8">
+
+<h3>Exercise 8 of 10</h3>
+
+<div class="word">happy</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(8)">← Previous</button>
+<button onclick="next(8)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 9 -->
+<div class="exercise" id="q9">
+
+<h3>Exercise 9 of 10</h3>
+
+<div class="word">football</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(9)">← Previous</button>
+<button onclick="next(9)">Next →</button>
+</div>
+
+</div>
+
+<!-- SOAL 10 -->
+<div class="exercise" id="q10">
+
+<h3>Exercise 10 of 10</h3>
+
+<div class="word">library</div>
+
+<textarea></textarea>
+
+<div class="nav-buttons">
+<button onclick="previous(10)">← Previous</button>
+<button onclick="finishExercise()">Finish</button>
+</div>
+
+</div>
+
+<!-- HALAMAN SELESAI -->
+<div class="finish" id="finish">
+
+<h2>🎉 Congratulations!</h2>
+
+<p>
+You have completed all 10 writing exercises.
+</p>
+
+<p>
+Great job practicing your writing skills!
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function next(number){
+
+document.getElementById(
+"q"+number
+).classList.remove("active");
+
+document.getElementById(
+"q"+(number+1)
+).classList.add("active");
+
+}
+
+function previous(number){
+
+document.getElementById(
+"q"+number
+).classList.remove("active");
+
+document.getElementById(
+"q"+(number-1)
+).classList.add("active");
+
+}
+
+function finishExercise(){
+
+document.getElementById(
+"q10"
+).classList.remove("active");
+
+document.getElementById(
+"finish"
+).style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
